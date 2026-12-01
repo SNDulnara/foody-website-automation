@@ -1,0 +1,21 @@
+# Maven build files
+target/
+
+# Test reports and screenshots
+test-output/
+reports/
+screenshots/
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# Operating system files
+.DS_Store
+Thumbs.db
