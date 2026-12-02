@@ -38,6 +38,11 @@ public class RestaurantMenuPage {
         "button[aria-label='View item']"
     );
 
+    private By seafoodBoxCard = By.xpath(
+    "//div[contains(@class,'sandwich-card')]" +
+    "[.//span[contains(@class,'card-name') and normalize-space()='Seafood Box for 01']]"
+);
+
     // Constructor
     public RestaurantMenuPage(WebDriver driver) {
         this.driver = driver;
@@ -113,5 +118,23 @@ public class RestaurantMenuPage {
 
         return button.isDisplayed();
     }
+
+    // Open Seafood Box for 01 customization popup
+public void openSeafoodBoxCustomization() {
+
+    WebElement productCard = wait.until(
+        ExpectedConditions.visibilityOfElementLocated(seafoodBoxCard)
+    );
+
+    WebElement addToCartButton = productCard.findElement(
+        By.cssSelector("button[aria-label='Add to cart']")
+    );
+
+    wait.until(driver ->
+        addToCartButton.isDisplayed() && addToCartButton.isEnabled()
+    );
+
+    addToCartButton.click();
+}
 }
 
