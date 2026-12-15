@@ -144,6 +144,27 @@ public void selectBBQDip() {
     );
 }
 
+// Deselect BBQ Dip add-on
+public void deselectBBQDip() {
+
+    WebElement checkbox = wait.until(
+        ExpectedConditions.presenceOfElementLocated(bbqDipCheckbox)
+    );
+
+    if (checkbox.isSelected()) {
+
+        WebElement option = wait.until(
+            ExpectedConditions.elementToBeClickable(bbqDipOption)
+        );
+
+        option.click();
+    }
+
+    wait.until(driver ->
+        !driver.findElement(bbqDipCheckbox).isSelected()
+    );
+}
+
     // Check whether BBQ Dip is selected
     public boolean isBBQDipSelected() {
 

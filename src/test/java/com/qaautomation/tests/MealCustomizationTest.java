@@ -228,5 +228,47 @@ public void verifyFinalAddToCartButtonIsAvailable() {
     );
 }
 
+@Test
+public void verifyAddonSelectionAndDeselectionPriceCalculation() {
+
+    MealCustomizationPage customizationPage =
+        openSeafoodBoxCustomization();
+
+    // Verify initial price
+    Assert.assertEquals(
+        customizationPage.getTotalPrice(),
+        "Rs 2,000.00",
+        "Initial meal price is incorrect!"
+    );
+
+    // Select BBQ Dip
+    customizationPage.selectBBQDip();
+
+    Assert.assertTrue(
+        customizationPage.isBBQDipSelected(),
+        "BBQ Dip should be selected!"
+    );
+
+    Assert.assertEquals(
+        customizationPage.getTotalPrice(),
+        "Rs 2,250.00",
+        "Price should increase after selecting BBQ Dip!"
+    );
+
+    // Deselect BBQ Dip
+    customizationPage.deselectBBQDip();
+
+    Assert.assertFalse(
+        customizationPage.isBBQDipSelected(),
+        "BBQ Dip should be deselected!"
+    );
+
+    Assert.assertEquals(
+        customizationPage.getTotalPrice(),
+        "Rs 2,000.00",
+        "Price should return to the original amount after deselection!"
+    );
+}
+
 }
 
